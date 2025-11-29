@@ -1,0 +1,122 @@
+# Office Activity Monitoring System Configuration
+
+# System Settings
+system:
+  fps_target: 20  # Target FPS for processing
+  video_source: 0  # 0 for webcam, or path to video file
+  gpu_enabled: true  # Use GPU acceleration if available
+  
+# Model Configuration
+models:
+  # Detection Model
+  detection_model: 'yolov8n.pt'  # yolov8n.pt (fastest), yolov8s.pt, yolov8m.pt
+  detection_confidence: 0.5  # Confidence threshold (0.0-1.0)
+  
+  # Pose Estimation
+  pose_model_complexity: 1  # 0=lite, 1=full, 2=heavy
+  pose_min_detection_confidence: 0.5
+  pose_min_tracking_confidence: 0.5
+  pose_update_interval: 10  # Run pose estimation every N frames (for performance)
+  
+  # Tracking
+  tracking_activation_threshold: 0.25
+  tracking_lost_buffer: 30  # Frames before considering track lost
+  tracking_matching_threshold: 0.8
+
+# Zone Configuration
+zones:
+  config_file: 'data/zones/zone_config.json'
+  
+  # Default zones (if config file not found)
+  # You should create zones using: python src/zones.py
+  default_zones:
+    Reception:
+      coordinates: [[100, 200], [400, 200], [400, 500], [100, 500]]
+      color: [0, 255, 0]  # Green
+    
+    Workstation_A:
+      coordinates: [[500, 200], [800, 200], [800, 600], [500, 600]]
+      color: [255, 0, 0]  # Blue
+
+# Database Configuration
+database:
+  path: 'data/activity.db'
+  backup_interval: 86400  # Backup every 24 hours (seconds)
+  auto_cleanup: true
+  cleanup_days: 30  # Keep data for 30 days
+
+# Storage Configuration
+storage:
+  max_video_age_days: 7  # Auto-delete video clips older than N days
+  save_clips_on_events: true  # Save video clips on entry/exit
+  clip_duration_seconds: 10  # Duration of saved clips
+  clip_before_event: 2  # Seconds before event to include
+  clip_after_event: 8  # Seconds after event to include
+  snapshot_interval: 60  # Save snapshot every N seconds (0 = disabled)
+
+# LLM Report Generation
+llm:
+  provider: 'gemini'  # 'gemini', 'ollama', or 'template'
+  
+  # Gemini API (Free tier: 60 requests/min)
+  gemini:
+    api_key: ''  # Get from: https://makersuite.google.com/app/apikey
+    model: 'gemini-pro'
+  
+  # Local Ollama
+  ollama:
+    endpoint: 'http://localhost:11434'
+    model: 'llama3'  # llama3, mistral, gemma, etc.
+  
+  # Report scheduling
+  auto_generate: true
+  generate_time: '18:00'  # Generate daily report at 6 PM
+  report_format: 'markdown'  # markdown or html
+
+# Dashboard Configuration
+dashboard:
+  host: '0.0.0.0'  # Listen on all interfaces
+  port: 8501
+  theme: 'light'  # light or dark
+  refresh_interval: 5  # Auto-refresh interval (seconds)
+
+# Logging Configuration
+logging:
+  level: 'INFO'  # DEBUG, INFO, WARNING, ERROR
+  file: 'logs/system.log'
+  max_size_mb: 50
+  backup_count: 5
+
+# Privacy & Security
+privacy:
+  blur_faces: false  # Blur faces in saved videos/snapshots
+  anonymize_ids: false  # Use random IDs instead of sequential
+  retention_days: 30  # Delete all data after N days
+  
+# Performance Optimization
+performance:
+  resize_frame: false  # Resize input frame for faster processing
+  target_width: 1280
+  target_height: 720
+  skip_frames: 0  # Process every Nth frame (0 = process all)
+  batch_size: 1  # Batch processing (for multiple cameras)
+
+# Alerts & Notifications
+alerts:
+  enabled: false
+  # Define alert rules here (future feature)
+  
+# Multi-Camera Support (Future)
+cameras:
+  - id: 'cam_1'
+    name: 'Main Entrance'
+    source: 0
+    zones: ['Reception']
+    enabled: true
+  
+  # Add more cameras here
+  # - id: 'cam_2'
+  #   name: 'Office Floor'
+  #   source: 'rtsp://192.168.1.100/stream'
+  #   zones: ['Workstation_A', 'Workstation_B']
+  #   enabled: true

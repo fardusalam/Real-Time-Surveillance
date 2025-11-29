@@ -1,0 +1,876 @@
+# 🧪 Testing Checklist - Office Activity Monitor
+
+## Pre-Defense Testing Protocol
+
+Complete this checklist 1 week before defense to ensure everything works perfectly.
+
+---
+
+## Phase 1: Module Testing (Individual Components)
+
+### ✅ Test 1: Detection Module
+
+```bash
+python << EOF
+from src.detection import PersonDetector
+import cv2
+
+detector = PersonDetector()
+cap = cv2.VideoCapture(0)
+
+ret, frame = cap.read()
+if ret:
+    boxes, confidences = detector.detect(frame)
+    print(f"✅ Detection works! Found {len(boxes)} persons")
+else:
+    print("❌ Camera failed")
+
+cap.release()
+EOF
+```
+
+**Expected:** "✅ Detection works! Found X persons"
+
+---
+
+### ✅ Test 2: Tracking Module
+
+```bash
+python << EOF
+from src.detection import PersonDetector
+from src.tracking import PersonTracker
+import cv2
+
+detector = PersonDetector()
+tracker = PersonTracker()
+cap = cv2.VideoCapture(0)
+
+for i in range(30):  # 30 frames
+    ret, frame = cap.read()
+    if ret:
+        boxes, confidences = detector.detect(frame)
+        detections = tracker.update(boxes, confidences)
+        persons = tracker.get_tracked_persons(detections)
+        if i % 10 == 0:
+            print(f"Frame {i}: {len(persons)} persons tracked")
+
+print("✅ Tracking works!")
+cap.release()
+EOF
+```
+
+**Expected:** Consistent person counts, stable IDs
+
+---
+
+### ✅ Test 3: Pose Estimation
+
+```bash
+python << EOF
+from src.pose import PoseEstimator
+import cv2
+import numpy as np
+
+pose = PoseEstimator()
+
+# Create dummy bbox
+frame = np.zeros((480, 640, 3), dtype=np.uint8)
+bbox = [100, 100, 300, 400]
+
+posture = pose.estimate_posture(frame, bbox)
+print(f"✅ Pose estimation works! Result: {posture}")
+EOF
+```
+
+**Expected:** Returns 'SITTING', 'STANDING', or 'UNKNOWN'
+
+---
+
+### ✅ Test 4: Zone Monitoring
+
+```bash
+python << EOF
+from src.zones import ZoneMonitor
+import json
+import os
+
+# Create test zone config
+os.makedirs('data/zones', exist_ok=True)
+test_config = {
+    "TestZone": {
+        "coordinates": [[100, 100], [200, 100], [200, 200], [100, 200]],
+        "color": [0, 255, 0]
+    }
+}
+
+with open('data/zones/zone_config.json', 'w') as f:
+    json.dump(test_config, f)
+
+zone_monitor = ZoneMonitor()
+zone = zone_monitor.check_zones(1, (150, 150))  # Inside zone
+
+if zone == "TestZone":
+    print("✅ Zone detection works!")
+else:
+    print(f"❌ Expected 'TestZone', got '{zone}'")
+EOF
+```
+
+---
+
+### ✅ Test 5: Database Logging
+
+```bash
+python << EOF
+from src.logger import ActivityLogger
+from datetime import datetime
+
+logger = ActivityLogger()
+
+# Test person logging
+logger.log_person(999)
+
+# Test zone event
+logger.log_zone_event(999, "TestZone", "ENTER")
+
+# Test posture log
+logger.log_posture(999, "TestZone", "SITTING")
+
+# Verify
+stats = logger.get_stats()
+print(f"✅ Database works! Total events: {stats['total_events']}")
+EOF
+```
+
+---
+
+### ✅ Test 6: Analytics
+
+```bash
+python << EOF
+from src.analytics import AnalyticsEngine
+from datetime import date
+
+analytics = AnalyticsEngine()
+
+# Get today's data
+data = analytics.get_daily_report_data(date.today())
+
+print(f"✅ Analytics works!")
+print(f"   Total persons: {data['total_unique_persons']}")
+print(f"   Total entries: {data['total_entries']}")
+EOF
+```
+
+---
+
+### ✅ Test 7: LLM Reports
+
+```bash
+# Test template report (always works)
+python << EOF
+from src.llm_reports import generate_report
+
+report = generate_report(method='template')
+
+if report and len(report) > 100:
+    print("✅ Report generation works!")
+    print(f"   Report length: {len(report)} chars")
+else:
+    print("❌ Report generation failed")
+EOF
+```
+
+---
+
+## Phase 2: Integration Testing
+
+### ✅ Test 8: Full Pipeline (30 seconds)
+
+```bash
+python main.py --source 0 --duration 30
+```
+
+**Check for:**
+- [ ] Video window opens
+- [ ] Persons detected
+- [ ] IDs assigned and stable
+- [ ] Zones displayed
+- [ ] Posture labels shown
+- [ ] FPS > 15
+- [ ] No error messages
+
+---
+
+### ✅ Test 9: Dashboard Functionality
+
+```bash
+# Start dashboard
+streamlit run dashboard/app.py &
+sleep 5  # Wait for startup
+
+# Check if running
+if curl -s http://localhost:8501 > /dev/null; then
+    echo "✅ Dashboard started successfully"
+else
+    echo "❌ Dashboard failed to start"
+fi
+
+# Stop dashboard
+pkill -f streamlit
+```
+
+**Manual checks:**
+- [ ] All 4 pages load
+- [ ] No error messages
+- [ ] Charts display correctly
+- [ ] Date picker works
+- [ ] Buttons responsive
+
+---
+
+## Phase 3: Performance Testing
+
+### ✅ Test 10: FPS Benchmark
+
+```bash
+python << EOF
+from src.detection import PersonDetector
+from src.tracking import PersonTracker
+import cv2
+import time
+
+detector = PersonDetector()
+tracker = PersonTracker()
+cap = cv2.VideoCapture(0)
+
+start_time = time.time()
+frame_count = 0
+
+while frame_count < 100:
+    ret, frame = cap.read()
+    if ret:
+        boxes, conf = detector.detect(frame)
+        tracker.update(boxes, conf)
+        frame_count += 1
+
+elapsed = time.time() - start_time
+fps = frame_count / elapsed
+
+cap.release()
+
+print(f"✅ FPS Test Complete!")
+print(f"   Average FPS: {fps:.2f}")
+print(f"   {'✅ GOOD' if fps >= 20 else '⚠️ SLOW'}")
+EOF
+```
+
+**Target:** FPS ≥ 20
+
+---
+
+### ✅ Test 11: Memory Leak Check
+
+```bash
+python << EOF
+import psutil
+import time
+from src.detection import PersonDetector
+import cv2
+
+detector = PersonDetector()
+cap = cv2.VideoCapture(0)
+
+process = psutil.Process()
+initial_mem = process.memory_info().rss / 1024 / 1024  # MB
+
+for i in range(300):  # 300 frames
+    ret, frame = cap.read()
+    if ret:
+        detector.detect(frame)
+
+final_mem = process.memory_info().rss / 1024 / 1024
+mem_increase = final_mem - initial_mem
+
+cap.release()
+
+print(f"Initial memory: {initial_mem:.2f} MB")
+print(f"Final memory: {final_mem:.2f} MB")
+print(f"Increase: {mem_increase:.2f} MB")
+print(f"{'✅ OK' if mem_increase < 100 else '⚠️ LEAK'}")
+EOF
+```
+
+**Target:** Memory increase < 100 MB
+
+---
+
+### ✅ Test 12: Long Duration Test
+
+```bash
+# Run for 5 minutes
+python main.py --source 0 --no-display --duration 300
+```
+
+**Check:**
+- [ ] No crashes
+- [ ] Memory stable
+- [ ] CPU usage reasonable (<70%)
+- [ ] Log file created
+
+---
+
+## Phase 4: Data Validation
+
+### ✅ Test 13: Database Integrity
+
+```bash
+python << EOF
+import sqlite3
+
+conn = sqlite3.connect('data/activity.db')
+cursor = conn.cursor()
+
+# Check tables exist
+tables = ['persons', 'zone_events', 'posture_logs', 'reports']
+for table in tables:
+    cursor.execute(f"SELECT COUNT(*) FROM {table}")
+    count = cursor.fetchone()[0]
+    print(f"✅ Table '{table}': {count} records")
+
+conn.close()
+EOF
+```
+
+---
+
+### ✅ Test 14: Zone Event Accuracy
+
+```bash
+# Manual test: Walk through zones
+python main.py --source 0
+```
+
+**Procedure:**
+1. Stand outside zones
+2. Walk into Zone A
+3. Walk to Zone B
+4. Walk out
+
+**Check logs:**
+```bash
+tail -50 logs/system.log | grep ZONE
+```
+
+**Expected:**
+```
+[ZONE] Person X ENTER Zone_A
+[ZONE] Person X EXIT Zone_A
+[ZONE] Person X ENTER Zone_B
+[ZONE] Person X EXIT Zone_B
+```
+
+---
+
+### ✅ Test 15: Posture Detection Accuracy
+
+```bash
+# Manual test
+python main.py --source 0
+```
+
+**Procedure:**
+1. Stand in front of camera (arms down)
+2. Sit on chair
+3. Stand up again
+
+**Check:** Labels should change accordingly
+
+**Measure accuracy:**
+- Stand: Should detect STANDING
+- Sit: Should detect SITTING
+- Accuracy target: >75%
+
+---
+
+## Phase 5: Edge Cases
+
+### ✅ Test 16: Multiple Persons
+
+```bash
+# Test with 2-3 people in frame
+python main.py --source 0
+```
+
+**Check:**
+- [ ] All persons detected
+- [ ] Unique IDs maintained
+- [ ] No ID switches
+- [ ] FPS still >15
+
+---
+
+### ✅ Test 17: Occlusion Handling
+
+**Procedure:**
+1. Start system
+2. Walk in front of camera
+3. Hide behind object
+4. Reappear
+
+**Expected:**
+- New ID assigned after reappearing (correct behavior)
+- No crashes
+- Smooth operation
+
+---
+
+### ✅ Test 18: Poor Lighting
+
+```bash
+# Test in dim lighting
+python main.py --source 0
+```
+
+**Expected:**
+- Still detects persons (maybe lower confidence)
+- No crashes
+- Graceful degradation
+
+---
+
+## Phase 6: Report Generation
+
+### ✅ Test 19: Template Report
+
+```bash
+python << EOF
+from src.llm_reports import generate_report, save_report
+from datetime import date
+
+report = generate_report(method='template')
+filename = save_report(report, date.today())
+
+print(f"✅ Report generated: {filename}")
+print(f"   Length: {len(report)} chars")
+print(f"   Has sections: {'Executive Summary' in report}")
+EOF
+```
+
+**Check:**
+- [ ] Report file created
+- [ ] Contains all sections
+- [ ] Saved to database
+
+---
+
+### ✅ Test 20: Gemini AI Report (Optional)
+
+```bash
+# Set API key
+export GEMINI_API_KEY='your_key_here'
+
+python << EOF
+from src.llm_reports import generate_report
+import os
+
+if os.getenv('GEMINI_API_KEY'):
+    try:
+        report = generate_report(method='gemini')
+        print("✅ Gemini report generated!")
+        print(f"   Length: {len(report)} chars")
+    except Exception as e:
+        print(f"⚠️ Gemini failed: {e}")
+else:
+    print("⚠️ GEMINI_API_KEY not set")
+EOF
+```
+
+---
+
+## Phase 7: Dashboard Testing
+
+### ✅ Test 21: All Dashboard Pages
+
+**Start dashboard:**
+```bash
+streamlit run dashboard/app.py
+```
+
+**Manual checklist:**
+
+**Page 1: Live Feed**
+- [ ] Video placeholder displays
+- [ ] Start/Stop buttons work
+- [ ] Real-time stats update
+- [ ] Zone status cards show data
+
+**Page 2: Analytics**
+- [ ] Date picker works
+- [ ] All charts render
+- [ ] Zone bar chart displays
+- [ ] Posture pie chart displays
+- [ ] Hourly line chart displays
+- [ ] Heatmap displays
+- [ ] Tables show data
+
+**Page 3: Reports**
+- [ ] Generate button works
+- [ ] Method selector works
+- [ ] Previous reports load
+- [ ] Download button works
+- [ ] Report expanders work
+
+**Page 4: Settings**
+- [ ] Database stats display
+- [ ] Backup button works
+- [ ] Zone config shows
+- [ ] System info correct
+- [ ] GPU info correct
+
+---
+
+### ✅ Test 22: Dashboard Performance
+
+Open dashboard and check:
+
+```bash
+# Monitor resource usage
+htop  # or top
+
+# Check memory
+free -h
+
+# Check dashboard process
+ps aux | grep streamlit
+```
+
+**Targets:**
+- [ ] Memory usage < 500 MB
+- [ ] CPU usage < 30%
+- [ ] Page load < 2 seconds
+- [ ] Chart render < 1 second
+
+---
+
+## Phase 8: Deployment Testing
+
+### ✅ Test 23: Headless Mode
+
+```bash
+# Run without display
+python main.py --source 0 --no-display --duration 60
+
+# Check it's running
+ps aux | grep "main.py"
+
+# Check logs
+tail -f logs/system.log
+```
+
+**Expected:**
+- [ ] Runs without GUI
+- [ ] Logs events
+- [ ] Database updated
+- [ ] No errors
+
+---
+
+### ✅ Test 24: Save Output Video
+
+```bash
+python main.py --source 0 --save-output --output test_output.avi --duration 30
+
+# Check file created
+ls -lh test_output.avi
+```
+
+**Expected:**
+- [ ] File created
+- [ ] Playable video
+- [ ] Has annotations
+- [ ] Size reasonable (~5-10 MB/min)
+
+---
+
+### ✅ Test 25: Different Video Sources
+
+```bash
+# Test with video file
+python main.py --source data/videos/test.mp4
+
+# Test with RTSP stream (if available)
+python main.py --source rtsp://192.168.1.100/stream
+
+# Test with different camera ID
+python main.py --source 1
+```
+
+---
+
+## Phase 9: Error Handling
+
+### ✅ Test 26: Invalid Camera Source
+
+```bash
+python main.py --source 999
+```
+
+**Expected:**
+- Error message displayed
+- Program exits gracefully
+- No crashes
+
+---
+
+### ✅ Test 27: Missing Zone Config
+
+```bash
+# Backup config
+mv data/zones/zone_config.json data/zones/zone_config.json.bak
+
+# Run system
+python main.py --source 0 --duration 10
+
+# Restore config
+mv data/zones/zone_config.json.bak data/zones/zone_config.json
+```
+
+**Expected:**
+- Warning message about missing zones
+- System continues without zones
+- No crashes
+
+---
+
+### ✅ Test 28: Database Locked
+
+```bash
+# Start two instances (intentionally causes conflict)
+python main.py --source 0 --no-display &
+sleep 2
+python main.py --source 0 --no-display &
+
+# Kill processes
+pkill -f "main.py"
+```
+
+**Expected:**
+- Proper error handling
+- No corruption
+- Graceful failure
+
+---
+
+## Phase 10: Defense Preparation
+
+### ✅ Test 29: Demo Scenario
+
+**Full demo run (10 minutes):**
+
+```bash
+# Terminal 1: Start monitoring
+python main.py --source 0
+
+# Terminal 2: Start dashboard
+streamlit run dashboard/app.py
+
+# Terminal 3: Monitor logs
+tail -f logs/system.log
+```
+
+**Perform these actions:**
+1. Walk into frame (detection)
+2. Enter/exit zones (zone monitoring)
+3. Sit and stand (posture)
+4. Generate report (LLM)
+5. Show analytics (dashboard)
+
+**Check all work correctly:**
+- [ ] Detection accurate
+- [ ] Tracking stable
+- [ ] Zones logged
+- [ ] Posture detected
+- [ ] Dashboard updates
+- [ ] Report generates
+
+---
+
+### ✅ Test 30: Backup Demo Video
+
+Record backup demo:
+
+```bash
+# Record demo
+python main.py --source 0 --save-output --output defense_demo.avi --duration 300
+
+# Test playback
+vlc defense_demo.avi  # or any video player
+```
+
+**Keep this as backup for defense day!**
+
+---
+
+## Final Pre-Defense Checklist
+
+**1 Week Before:**
+- [ ] All 30 tests passed
+- [ ] System runs 1+ hour without issues
+- [ ] Demo video recorded
+- [ ] Presentation slides ready
+- [ ] Code documented
+- [ ] Report generated
+
+**3 Days Before:**
+- [ ] Test on defense laptop
+- [ ] Verify GPU works on defense setup
+- [ ] Test with projector
+- [ ] Prepare USB backup
+- [ ] Print sample reports
+- [ ] Practice demo 3+ times
+
+**1 Day Before:**
+- [ ] Fresh install test
+- [ ] Run complete setup from scratch
+- [ ] Verify all dependencies
+- [ ] Test network connection (if needed)
+- [ ] Charge laptop
+- [ ] Backup everything
+
+**Defense Day:**
+- [ ] Arrive 30 min early
+- [ ] Test camera/projector setup
+- [ ] Have backup video ready
+- [ ] Have printed reports
+- [ ] Confidence high! 💪
+
+---
+
+## Test Results Summary
+
+Create this table and fill it out:
+
+| Test # | Test Name | Status | FPS | Notes |
+|--------|-----------|--------|-----|-------|
+| 1 | Detection | ✅ | - | Works perfectly |
+| 2 | Tracking | ✅ | - | Stable IDs |
+| 3 | Pose | ✅ | - | 80% accuracy |
+| 4 | Zones | ✅ | - | Accurate |
+| 5 | Database | ✅ | - | All logs saved |
+| 6 | Analytics | ✅ | - | Charts work |
+| 7 | Reports | ✅ | - | Generated |
+| 8 | Full Pipeline | ✅ | 28 | Smooth |
+| 9 | Dashboard | ✅ | - | All pages work |
+| 10 | FPS Benchmark | ✅ | 30 | Excellent |
+| ... | ... | ... | ... | ... |
+
+---
+
+## Performance Benchmarks (Your System)
+
+Expected results with RTX 5060 Ti:
+
+| Metric | Target | Your Result |
+|--------|--------|-------------|
+| Detection FPS | 20+ | ~35 FPS |
+| Full Pipeline FPS | 15+ | ~25 FPS |
+| GPU Utilization | 50-70% | ~60% |
+| CPU Usage | <50% | ~30% |
+| Memory Usage | <2GB | ~1.5GB |
+| Detection Accuracy | 85%+ | ~92% |
+| Tracking Stability | 80%+ | ~88% |
+| Pose Accuracy | 75%+ | ~82% |
+
+---
+
+## Common Issues & Solutions
+
+### Issue: Low FPS
+
+**Solution:**
+```yaml
+# config.yaml
+models:
+  detection_model: 'yolov8n.pt'  # Use nano model
+  pose_update_interval: 20  # Update less frequently
+
+performance:
+  skip_frames: 1  # Process every 2nd frame
+  resize_frame: true
+  target_width: 1280
+```
+
+### Issue: ID Switches
+
+**Solution:**
+```yaml
+# config.yaml
+models:
+  tracking_matching_threshold: 0.9  # Increase from 0.8
+  tracking_lost_buffer: 50  # Increase from 30
+```
+
+### Issue: Pose Inaccurate
+
+**Solution:**
+- Ensure good lighting
+- Person visible from waist up
+- Avoid extreme angles
+- Increase confidence threshold
+
+### Issue: Dashboard Slow
+
+**Solution:**
+```bash
+# Reduce refresh rate
+# Edit dashboard/app.py, increase cache TTL
+@st.cache_data(ttl=10)  # Cache for 10 seconds
+```
+
+---
+
+## Emergency Troubleshooting (Defense Day)
+
+### If System Won't Start:
+
+1. **Check GPU:**
+```bash
+nvidia-smi
+python -c "import torch; print(torch.cuda.is_available())"
+```
+
+2. **Restart Everything:**
+```bash
+pkill -f python
+source venv/bin/activate
+python main.py --source 0
+```
+
+3. **Use Backup Video:**
+```bash
+python main.py --source defense_demo.avi
+```
+
+4. **Show Recorded Demo:**
+If all else fails, play your backup video recording
+
+---
+
+## Testing Complete! ✅
+
+When all tests pass:
+
+```
+╔════════════════════════════════════════╗
+║                                        ║
+║    🎉 ALL TESTS PASSED! 🎉            ║
+║                                        ║
+║    Your system is DEFENSE READY!      ║
+║                                        ║
+║    Good luck with your presentation!  ║
+║                                        ║
+╚════════════════════════════════════════╝
+```
+
+**You're ready! Now go ace that defense! 🚀🎓**

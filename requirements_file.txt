@@ -1,0 +1,45 @@
+# Core Computer Vision
+opencv-python==4.8.1.78
+numpy==1.24.3
+
+# Deep Learning
+torch==2.1.0
+torchvision==0.16.0
+ultralytics==8.0.206
+
+# Pose Estimation
+mediapipe==0.10.8
+
+# Object Tracking
+supervision==0.16.0
+
+# Geometry Operations
+shapely==2.0.2
+
+# Data Processing
+pandas==2.1.3
+pyyaml==6.0.1
+
+# Visualization
+plotly==5.18.0
+matplotlib==3.8.2
+seaborn==0.13.0
+
+# Dashboard
+streamlit==1.29.0
+
+# LLM Integration
+google-generativeai==0.3.1  # For Gemini API
+requests==2.31.0  # For Ollama
+
+# Utilities
+python-dateutil==2.8.2
+pytz==2023.3
+
+# Development
+ipython==8.18.1
+jupyter==1.0.0
+
+# Optional: Performance
+# onnxruntime-gpu==1.16.3  # For model optimization
+# tensorrt==8.6.1  # For NVIDIA optimization

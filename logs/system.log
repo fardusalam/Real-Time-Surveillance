@@ -1,0 +1,259 @@
+2025-11-05 12:27:28,242 - INFO - Initializing Office Monitor System...
+2025-11-05 12:27:28,248 - INFO - Loading detection model...
+2025-11-05 12:27:29,978 - INFO - Initializing tracker...
+2025-11-05 12:27:29,978 - INFO - Loading pose estimator...
+2025-11-05 12:27:29,996 - INFO - Loading zone monitor...
+2025-11-05 12:27:29,997 - INFO - Connecting to database...
+2025-11-05 12:27:30,063 - INFO - Starting monitoring from source: 0
+2025-11-05 12:27:33,843 - INFO - Video: 640x480 @ 30.0 FPS
+2025-11-05 12:27:35,241 - INFO - [NEW] Person 1 detected
+2025-11-05 12:27:35,297 - WARNING - Slow frame processing: 921.3ms
+2025-11-05 12:27:36,121 - INFO - [NEW] Person 2 detected
+2025-11-05 12:27:36,148 - INFO - [ZONE] Person 2 ENTER zone 1
+2025-11-05 12:27:36,213 - INFO - [ZONE] Person 2 EXIT zone 1
+2025-11-05 12:27:36,213 - INFO - [LOST] Person 2 disappeared
+2025-11-05 12:27:36,606 - INFO - [NEW] Person 2 detected
+2025-11-05 12:27:36,652 - INFO - [LOST] Person 2 disappeared
+2025-11-05 12:27:52,677 - INFO - [NEW] Person 3 detected
+2025-11-05 12:27:52,680 - INFO - [ZONE] Person 3 ENTER zone 1
+2025-11-05 12:27:52,731 - INFO - [ZONE] Person 3 EXIT zone 1
+2025-11-05 12:27:52,731 - INFO - [LOST] Person 3 disappeared
+2025-11-05 12:27:53,253 - INFO - [NEW] Person 3 detected
+2025-11-05 12:27:53,256 - INFO - [ZONE] Person 3 ENTER zone 1
+2025-11-05 12:27:53,307 - INFO - [ZONE] Person 3 EXIT zone 1
+2025-11-05 12:27:53,307 - INFO - [LOST] Person 3 disappeared
+2025-11-05 12:27:53,469 - INFO - [NEW] Person 3 detected
+2025-11-05 12:27:53,472 - INFO - [ZONE] Person 3 ENTER zone 1
+2025-11-05 12:27:53,548 - INFO - [ZONE] Person 3 EXIT zone 1
+2025-11-05 12:27:53,548 - INFO - [LOST] Person 3 disappeared
+2025-11-05 12:27:53,707 - INFO - [NEW] Person 3 detected
+2025-11-05 12:27:53,710 - INFO - [ZONE] Person 3 ENTER zone 1
+2025-11-05 12:27:54,047 - INFO - [ZONE] Person 3 EXIT zone 1
+2025-11-05 12:27:54,047 - INFO - [LOST] Person 3 disappeared
+2025-11-05 12:28:07,148 - INFO - [ZONE] Person 1 ENTER zone 1
+2025-11-05 12:28:11,383 - INFO - [ZONE] Person 1 EXIT zone 1
+2025-11-05 12:28:22,770 - INFO - Quit signal received
+2025-11-05 12:28:22,770 - INFO - Cleaning up...
+2025-11-05 12:52:07,880 - INFO - Initializing Office Monitor System...
+2025-11-05 12:52:07,886 - INFO - Loading detection model...
+2025-11-05 12:52:07,935 - INFO - Initializing tracker...
+2025-11-05 12:52:07,936 - INFO - Loading pose estimator...
+2025-11-05 12:52:07,945 - INFO - Loading zone monitor...
+2025-11-05 12:52:07,945 - INFO - Connecting to database...
+2025-11-05 12:52:07,949 - INFO - Starting monitoring from source: 0
+2025-11-05 12:52:11,798 - INFO - Video: 640x480 @ 30.0 FPS
+2025-11-05 12:52:12,834 - INFO - [NEW] Person 1 detected
+2025-11-05 12:52:12,880 - WARNING - Slow frame processing: 559.7ms
+2025-11-05 12:52:21,073 - INFO - [NEW] Person 3 detected
+2025-11-05 12:52:21,079 - INFO - [ZONE] Person 3 ENTER zone 1
+2025-11-05 12:52:21,130 - INFO - [ZONE] Person 3 EXIT zone 1
+2025-11-05 12:52:21,130 - INFO - [LOST] Person 3 disappeared
+2025-11-05 12:52:21,619 - INFO - [NEW] Person 3 detected
+2025-11-05 12:52:21,622 - INFO - [ZONE] Person 3 ENTER zone 1
+2025-11-05 12:52:21,697 - INFO - [ZONE] Person 3 EXIT zone 1
+2025-11-05 12:52:21,697 - INFO - [LOST] Person 3 disappeared
+2025-11-05 12:52:22,484 - INFO - [NEW] Person 3 detected
+2025-11-05 12:52:22,512 - INFO - [ZONE] Person 3 ENTER zone 1
+2025-11-05 12:52:22,588 - INFO - [ZONE] Person 3 EXIT zone 1
+2025-11-05 12:52:22,588 - INFO - [LOST] Person 3 disappeared
+2025-11-05 12:52:22,898 - INFO - [NEW] Person 3 detected
+2025-11-05 12:52:22,925 - INFO - [ZONE] Person 3 ENTER zone 1
+2025-11-05 12:52:23,001 - INFO - [ZONE] Person 3 EXIT zone 1
+2025-11-05 12:52:23,001 - INFO - [LOST] Person 3 disappeared
+2025-11-05 12:52:23,744 - INFO - [NEW] Person 3 detected
+2025-11-05 12:52:23,747 - INFO - [ZONE] Person 3 ENTER zone 1
+2025-11-05 12:52:23,821 - INFO - [ZONE] Person 3 EXIT zone 1
+2025-11-05 12:52:23,821 - INFO - [LOST] Person 3 disappeared
+2025-11-05 12:52:24,018 - INFO - [NEW] Person 3 detected
+2025-11-05 12:52:24,021 - INFO - [ZONE] Person 3 ENTER zone 1
+2025-11-05 12:52:24,096 - INFO - [ZONE] Person 3 EXIT zone 1
+2025-11-05 12:52:24,096 - INFO - [LOST] Person 3 disappeared
+2025-11-05 12:52:24,276 - INFO - [NEW] Person 3 detected
+2025-11-05 12:52:24,278 - INFO - [ZONE] Person 3 ENTER zone 1
+2025-11-05 12:52:24,330 - INFO - [ZONE] Person 3 EXIT zone 1
+2025-11-05 12:52:24,331 - INFO - [LOST] Person 3 disappeared
+2025-11-05 12:52:24,816 - INFO - [NEW] Person 3 detected
+2025-11-05 12:52:24,819 - INFO - [ZONE] Person 3 ENTER zone 1
+2025-11-05 12:52:24,872 - INFO - [ZONE] Person 3 EXIT zone 1
+2025-11-05 12:52:24,872 - INFO - [LOST] Person 3 disappeared
+2025-11-05 12:52:27,174 - INFO - [NEW] Person 4 detected
+2025-11-05 12:52:27,176 - INFO - [ZONE] Person 4 ENTER zone 1
+2025-11-05 12:52:27,228 - INFO - [ZONE] Person 4 EXIT zone 1
+2025-11-05 12:52:27,228 - INFO - [LOST] Person 4 disappeared
+2025-11-05 12:52:30,280 - INFO - [NEW] Person 5 detected
+2025-11-05 12:52:30,283 - INFO - [ZONE] Person 5 ENTER zone 1
+2025-11-05 12:52:30,358 - INFO - [ZONE] Person 5 EXIT zone 1
+2025-11-05 12:52:30,358 - INFO - [LOST] Person 5 disappeared
+2025-11-05 12:52:30,498 - INFO - [NEW] Person 5 detected
+2025-11-05 12:52:30,500 - INFO - [ZONE] Person 5 ENTER zone 1
+2025-11-05 12:52:30,563 - INFO - [ZONE] Person 5 EXIT zone 1
+2025-11-05 12:52:30,564 - INFO - [LOST] Person 5 disappeared
+2025-11-05 12:52:31,109 - INFO - [NEW] Person 5 detected
+2025-11-05 12:52:31,113 - INFO - [ZONE] Person 5 ENTER zone 1
+2025-11-05 12:52:31,186 - INFO - [ZONE] Person 5 EXIT zone 1
+2025-11-05 12:52:31,187 - INFO - [LOST] Person 5 disappeared
+2025-11-05 12:52:38,625 - INFO - [NEW] Person 6 detected
+2025-11-05 12:52:38,627 - INFO - [ZONE] Person 6 ENTER zone 1
+2025-11-05 12:52:38,679 - INFO - [ZONE] Person 6 EXIT zone 1
+2025-11-05 12:52:38,679 - INFO - [LOST] Person 6 disappeared
+2025-11-05 12:52:39,170 - INFO - [NEW] Person 6 detected
+2025-11-05 12:52:39,173 - INFO - [ZONE] Person 6 ENTER zone 1
+2025-11-05 12:52:39,248 - INFO - [ZONE] Person 6 EXIT zone 1
+2025-11-05 12:52:39,248 - INFO - [LOST] Person 6 disappeared
+2025-11-05 12:52:39,448 - INFO - [NEW] Person 6 detected
+2025-11-05 12:52:39,450 - INFO - [ZONE] Person 6 ENTER zone 1
+2025-11-05 12:52:39,524 - INFO - [ZONE] Person 6 EXIT zone 1
+2025-11-05 12:52:39,524 - INFO - [LOST] Person 6 disappeared
+2025-11-05 12:52:40,469 - INFO - [NEW] Person 6 detected
+2025-11-05 12:52:40,472 - INFO - [ZONE] Person 6 ENTER zone 1
+2025-11-05 12:52:40,547 - INFO - [ZONE] Person 6 EXIT zone 1
+2025-11-05 12:52:40,547 - INFO - [LOST] Person 6 disappeared
+2025-11-05 12:52:42,744 - INFO - [NEW] Person 7 detected
+2025-11-05 12:52:42,747 - INFO - [ZONE] Person 7 ENTER zone 1
+2025-11-05 12:52:42,800 - INFO - [ZONE] Person 7 EXIT zone 1
+2025-11-05 12:52:42,800 - INFO - [LOST] Person 7 disappeared
+2025-11-05 12:52:43,590 - INFO - [NEW] Person 7 detected
+2025-11-05 12:52:43,593 - INFO - [ZONE] Person 7 ENTER zone 1
+2025-11-05 12:52:43,692 - INFO - [ZONE] Person 7 EXIT zone 1
+2025-11-05 12:52:43,692 - INFO - [LOST] Person 7 disappeared
+2025-11-05 12:52:44,062 - INFO - [NEW] Person 7 detected
+2025-11-05 12:52:44,066 - INFO - [ZONE] Person 7 ENTER zone 1
+2025-11-05 12:52:44,120 - INFO - [ZONE] Person 7 EXIT zone 1
+2025-11-05 12:52:44,120 - INFO - [LOST] Person 7 disappeared
+2025-11-05 12:54:15,961 - INFO - [NEW] Person 9 detected
+2025-11-05 12:54:15,977 - INFO - [ZONE] Person 9 ENTER zone 1
+2025-11-05 12:54:16,031 - INFO - [ZONE] Person 9 EXIT zone 1
+2025-11-05 12:54:16,031 - INFO - [LOST] Person 9 disappeared
+2025-11-05 12:54:16,198 - INFO - [NEW] Person 9 detected
+2025-11-05 12:54:16,201 - INFO - [ZONE] Person 9 ENTER zone 1
+2025-11-05 12:54:16,325 - INFO - [ZONE] Person 9 EXIT zone 1
+2025-11-05 12:54:16,325 - INFO - [LOST] Person 9 disappeared
+2025-11-05 12:54:45,913 - INFO - [NEW] Person 10 detected
+2025-11-05 12:54:45,916 - INFO - [ZONE] Person 10 ENTER zone 1
+2025-11-05 12:54:45,967 - INFO - [ZONE] Person 10 EXIT zone 1
+2025-11-05 12:54:45,968 - INFO - [LOST] Person 10 disappeared
+2025-11-05 12:56:50,534 - INFO - [NEW] Person 11 detected
+2025-11-05 12:56:50,537 - INFO - [ZONE] Person 11 ENTER zone 1
+2025-11-05 12:56:50,600 - INFO - [ZONE] Person 11 EXIT zone 1
+2025-11-05 12:56:50,600 - INFO - [LOST] Person 11 disappeared
+2025-11-05 12:56:50,601 - INFO - Quit signal received
+2025-11-05 12:56:50,601 - INFO - Cleaning up...
+2025-11-05 15:17:20,572 - INFO - Initializing Office Monitor System...
+2025-11-05 15:17:20,578 - INFO - Loading detection model...
+2025-11-05 15:17:20,627 - INFO - Initializing tracker...
+2025-11-05 15:17:20,628 - INFO - Loading pose estimator...
+2025-11-05 15:17:20,637 - INFO - Loading zone monitor...
+2025-11-05 15:17:20,637 - INFO - Connecting to database...
+2025-11-05 15:17:20,641 - INFO - Starting monitoring from source: 0
+2025-11-05 15:17:24,408 - INFO - Video: 640x480 @ 30.0 FPS
+2025-11-05 15:17:25,478 - INFO - [NEW] Person 1 detected
+2025-11-05 15:17:25,525 - WARNING - Slow frame processing: 584.7ms
+2025-11-05 15:18:43,069 - INFO - Quit signal received
+2025-11-05 15:18:43,071 - INFO - Cleaning up...
+2025-11-05 17:13:55,621 - INFO - Initializing Office Monitor System...
+2025-11-05 17:13:55,628 - INFO - Loading detection model...
+2025-11-05 17:13:55,687 - INFO - Initializing tracker...
+2025-11-05 17:13:55,688 - INFO - Loading pose estimator...
+2025-11-05 17:13:55,697 - INFO - Loading zone monitor...
+2025-11-05 17:13:55,697 - INFO - Connecting to database...
+2025-11-05 17:13:55,701 - INFO - Starting headless monitoring...
+2025-11-05 17:14:00,492 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:00,519 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:00,540 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:00,601 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:00,631 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:00,647 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:00,673 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:00,712 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:00,739 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:00,777 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:00,804 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:00,835 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:00,890 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:00,917 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:00,949 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:00,972 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:01,016 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:01,037 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:01,076 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:01,129 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:01,144 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:01,191 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:01,211 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:01,257 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:01,279 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:01,321 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:01,368 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:01,387 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:01,432 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:01,461 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:01,497 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:01,524 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:01,562 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:01,588 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:01,617 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:01,636 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:01,676 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:01,728 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:01,756 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:01,796 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:01,819 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:01,841 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:01,862 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:01,904 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:01,921 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:01,977 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:01,995 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:02,032 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:02,090 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:02,109 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:02,155 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:02,183 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:02,217 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:02,241 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:02,272 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:02,320 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:02,348 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:02,383 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:02,400 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:02,448 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:02,464 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:02,522 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:02,551 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:02,578 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:02,628 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:02,651 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:02,691 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:02,721 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:02,757 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:02,786 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:02,816 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:02,845 - INFO - Processed 0 frames | FPS: 0.0 | Active persons: 0
+2025-11-05 17:14:02,912 - INFO - [NEW] Person 1 detected
+2025-11-05 17:14:02,964 - WARNING - Slow frame processing: 108.9ms
+2025-11-05 17:14:03,240 - INFO - [NEW] Person 2 detected
+2025-11-05 17:14:03,290 - INFO - [LOST] Person 2 disappeared
+2025-11-05 17:15:27,160 - INFO - Interrupted by user
+2025-11-05 17:15:27,541 - INFO - Headless monitoring stopped
+2025-11-05 17:15:37,248 - INFO - Initializing Office Monitor System...
+2025-11-05 17:15:37,253 - INFO - Loading detection model...
+2025-11-05 17:15:37,302 - INFO - Initializing tracker...
+2025-11-05 17:15:37,302 - INFO - Loading pose estimator...
+2025-11-05 17:15:37,312 - INFO - Loading zone monitor...
+2025-11-05 17:15:37,313 - INFO - Connecting to database...
+2025-11-05 17:15:37,316 - INFO - Starting monitoring from source: 0
+2025-11-05 17:15:41,060 - INFO - Video: 640x480 @ 30.0 FPS
+2025-11-05 17:15:52,137 - INFO - Quit signal received
+2025-11-05 17:15:52,138 - INFO - Cleaning up...
+2025-11-05 17:21:58,201 - INFO - Initializing Office Monitor System...
+2025-11-05 17:21:58,206 - INFO - Loading detection model...
+2025-11-05 17:21:58,257 - INFO - Initializing tracker...
+2025-11-05 17:21:58,257 - INFO - Loading pose estimator...
+2025-11-05 17:21:58,266 - INFO - Loading zone monitor...
+2025-11-05 17:21:58,267 - INFO - Connecting to database...
+2025-11-05 17:21:58,270 - INFO - Starting monitoring from source: 0
+2025-11-05 17:22:02,220 - INFO - Video: 640x480 @ 30.0 FPS
+2025-11-05 17:22:06,616 - INFO - [NEW] Person 1 detected
+2025-11-05 17:22:06,665 - WARNING - Slow frame processing: 158.3ms
+2025-11-05 17:22:56,292 - INFO - Quit signal received
+2025-11-05 17:22:56,292 - INFO - Cleaning up...

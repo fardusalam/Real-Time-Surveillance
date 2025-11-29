@@ -1,0 +1,399 @@
+# 🚀 Quick Start Guide - Office Activity Monitor
+
+## Complete Setup in 15 Minutes
+
+### Step 1: Initial Setup (5 minutes)
+
+```bash
+# 1. Create project folder
+mkdir office-monitor
+cd office-monitor
+
+# 2. Copy all files (from artifacts) to this folder
+# - main.py
+# - config.yaml
+# - requirements.txt
+# - setup.sh
+# - All files in src/ folder
+# - dashboard/app.py
+
+# 3. Make setup script executable
+chmod +x setup.sh
+
+# 4. Run setup
+./setup.sh
+```
+
+**Expected output:**
+```
+✅ Directories created
+✅ Virtual environment created
+✅ Dependencies installed
+✅ YOLOv8 model downloaded
+✅ GPU Available: NVIDIA GeForce RTX 5060 Ti
+✅ Database initialized
+```
+
+---
+
+### Step 2: Activate Environment
+
+```bash
+source venv/bin/activate
+```
+
+Your terminal prompt should change to show `(venv)`.
+
+---
+
+### Step 3: Test GPU (1 minute)
+
+```bash
+python3 << EOF
+import torch
+print(f"CUDA Available: {torch.cuda.is_available()}")
+print(f"GPU: {torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'None'}")
+EOF
+```
+
+**Expected output:**
+```
+CUDA Available: True
+GPU: NVIDIA GeForce RTX 5060 Ti
+```
+
+---
+
+### Step 4: Create Zones (5 minutes)
+
+```bash
+# Method 1: Interactive GUI (Recommended)
+python src/zones.py
+
+# Follow instructions:
+# - Click points to draw polygon
+# - Press 's' to save zone
+# - Enter zone name (e.g., "Reception")
+# - Enter color RGB (e.g., "0 255 0")
+# - Press 'q' when done
+```
+
+**OR**
+
+```bash
+# Method 2: Manual JSON creation
+mkdir -p data/zones
+cat > data/zones/zone_config.json << 'EOF'
+{
+  "Reception": {
+    "coordinates": [[100, 200], [400, 200], [400, 500], [100, 500]],
+    "color": [0, 255, 0]
+  },
+  "Workstation": {
+    "coordinates": [[500, 200], [800, 200], [800, 600], [500, 600]],
+    "color": [255, 0, 0]
+  }
+}
+EOF
+```
+
+---
+
+### Step 5: Test Detection (2 minutes)
+
+```bash
+# Test with webcam (press 'q' to quit)
+python main.py --source 0
+```
+
+**What you should see:**
+- Video window opens
+- Bounding boxes around people
+- Person IDs labeled
+- Zone overlays (colored polygons)
+- Posture labels (SITTING/STANDING)
+- FPS counter
+
+**Controls:**
+- `q` - Quit
+- `s` - Save snapshot
+- `p` - Pause
+
+---
+
+### Step 6: Start Dashboard (2 minutes)
+
+```bash
+# Open new terminal
+cd office-monitor
+source venv/bin/activate
+streamlit run dashboard/app.py
+```
+
+**Dashboard will open at:** http://localhost:8501
+
+---
+
+## ✅ Verification Checklist
+
+After setup, verify everything works:
+
+- [ ] Virtual environment activated
+- [ ] GPU detected (check with `nvidia-smi`)
+- [ ] Dependencies installed (no import errors)
+- [ ] YOLO model downloaded
+- [ ] Database created (`data/activity.db` exists)
+- [ ] Zones configured (`data/zones/zone_config.json` exists)
+- [ ] Main script runs without errors
+- [ ] Dashboard accessible at localhost:8501
+
+---
+
+## 🎯 Your First Test Run
+
+### Run Complete System
+
+**Terminal 1 - Monitoring:**
+```bash
+cd office-monitor
+source venv/bin/activate
+python main.py --source 0
+```
+
+**Terminal 2 - Dashboard:**
+```bash
+cd office-monitor
+source venv/bin/activate
+streamlit run dashboard/app.py
+```
+
+**What happens:**
+1. Webcam activates
+2. People detected and tracked
+3. Zone entries logged to database
+4. Posture estimated every 10 frames
+5. Dashboard shows real-time stats
+
+---
+
+## 📊 Generate Your First Report
+
+### Option 1: Template Report (Always Works)
+
+```bash
+python << EOF
+from src.llm_reports import generate_report, save_report
+from datetime import date
+
+report = generate_report(method='template')
+save_report(report, date.today())
+print("Report saved to reports/")
+EOF
+```
+
+### Option 2: Gemini AI Report (Better Quality)
+
+```bash
+# Get free API key from: https://makersuite.google.com/app/apikey
+export GEMINI_API_KEY='your_actual_key_here'
+
+python << EOF
+from src.llm_reports import generate_report, save_report
+from datetime import date
+
+report = generate_report(method='gemini')
+save_report(report, date.today())
+print("AI Report generated!")
+EOF
+```
+
+Check report: `cat reports/report_$(date +%Y-%m-%d).md`
+
+---
+
+## 🐛 Quick Troubleshooting
+
+### Problem: "No module named 'src'"
+
+```bash
+export PYTHONPATH="${PYTHONPATH}:$(pwd)"
+```
+
+### Problem: "CUDA not available"
+
+```bash
+# Check GPU
+nvidia-smi
+
+# Reinstall PyTorch with CUDA
+pip uninstall torch torchvision
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+```
+
+### Problem: "Cannot connect to camera"
+
+```bash
+# List available cameras
+ls /dev/video*
+
+# Try different source ID
+python main.py --source 1  # or 2, 3, etc.
+```
+
+### Problem: Low FPS (<15)
+
+Edit `config.yaml`:
+```yaml
+models:
+  pose_update_interval: 20  # Increase from 10
+  
+performance:
+  skip_frames: 1  # Process every 2nd frame
+```
+
+### Problem: Dashboard not loading
+
+```bash
+# Check if port 8501 is in use
+lsof -i :8501
+
+# Use different port
+streamlit run dashboard/app.py --server.port 8502
+```
+
+---
+
+## 📝 Daily Usage Workflow
+
+### Morning Setup
+```bash
+# 1. Activate environment
+cd office-monitor
+source venv/bin/activate
+
+# 2. Start monitoring
+python main.py --source 0 --no-display &
+
+# 3. Start dashboard
+streamlit run dashboard/app.py &
+```
+
+### End of Day
+```bash
+# 1. Generate report
+python -c "from src.llm_reports import *; save_report(generate_report())"
+
+# 2. Backup database
+python -c "from src.logger import *; ActivityLogger().backup_database()"
+
+# 3. Stop processes
+pkill -f "python main.py"
+pkill -f streamlit
+```
+
+---
+
+## 🎓 For Defense Preparation
+
+### Test Before Defense
+
+**1 Week Before:**
+- [ ] Run system for full day
+- [ ] Collect sample data
+- [ ] Generate multiple reports
+- [ ] Create presentation slides
+- [ ] Record demo video
+
+**1 Day Before:**
+- [ ] Test on defense laptop/setup
+- [ ] Verify GPU works
+- [ ] Prepare backup video
+- [ ] Print reports as backup
+- [ ] Test with projector
+
+**Defense Day:**
+- [ ] Arrive early to setup
+- [ ] Test camera/projector
+- [ ] Have backup USB with code
+- [ ] Prepare for questions
+
+### Demo Script (5 minutes)
+
+**Minute 1:** Show live detection
+- Start: `python main.py --source 0`
+- Walk in front of camera
+- Point out: ID, zones, posture
+
+**Minute 2:** Dashboard overview
+- Open: http://localhost:8501
+- Navigate all 4 pages
+- Highlight real-time updates
+
+**Minute 3:** Analytics
+- Show zone activity chart
+- Show posture distribution
+- Explain insights
+
+**Minute 4:** Generate report
+- Click "Generate Report"
+- Show LLM output
+- Explain key findings
+
+**Minute 5:** Q&A preparation
+- Show database size
+- Explain scalability
+- Discuss privacy measures
+
+---
+
+## 📞 Need Help?
+
+### Check These First
+1. Read error message carefully
+2. Check `logs/system.log`
+3. Verify config.yaml settings
+4. Test each module individually
+
+### Debug Mode
+```bash
+# Run with verbose logging
+python main.py --source 0 2>&1 | tee debug.log
+```
+
+### System Info
+```bash
+# Collect system information
+python << EOF
+import torch
+import cv2
+import sys
+
+print("Python:", sys.version)
+print("OpenCV:", cv2.__version__)
+print("PyTorch:", torch.__version__)
+print("CUDA:", torch.cuda.is_available())
+if torch.cuda.is_available():
+    print("GPU:", torch.cuda.get_device_name(0))
+EOF
+```
+
+---
+
+## ✨ Success Checklist
+
+You're ready for defense when:
+
+- [x] System runs without errors for 1+ hour
+- [x] All 4 dashboard pages work
+- [x] Reports generate successfully
+- [x] Database logs all events
+- [x] Demo video recorded as backup
+- [x] Presentation slides complete
+- [x] Can explain every component
+- [x] Comfortable with Q&A topics
+
+---
+
+**You're all set! Good luck with your project! 🎓🚀**
+
+For detailed documentation, see `README.md`
